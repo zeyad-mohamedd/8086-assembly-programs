@@ -1,8 +1,8 @@
-# 8086 Assembly Programs
+# 🖥️ 8086 Assembly Programs
 
 Five small console programs written in 8086 assembly for the EMU8086 emulator, built for the Microprocessors and Applications course (4th year, Computer Engineering). Each program uses DOS interrupts (`INT 21h`) for input and output.
 
-## Programs
+## 📦 Programs
 
 | File | What it does |
 |------|--------------|
@@ -12,7 +12,7 @@ Five small console programs written in 8086 assembly for the EMU8086 emulator, b
 | `src/calculator_single_digit.asm` | Single-digit calculator with `+ - * / %`, digit validation, division by zero check, signed results, remainder display and a repeat prompt. |
 | `src/calculator.asm` | Calculator for numbers of 1 to 4 digits. Input validation, division by zero check, multiplication overflow check, negative results, remainder on division, `%` operator and a repeat prompt. |
 
-## Concepts used
+## 🧠 Concepts used
 
 - Data and code segments, procedures (`PROC` / `ENDP`), `CALL` / `RET`
 - DOS services: character input (`01h`), buffered string input (`0Ah`), character output (`02h`), string output (`09h`), exit (`4Ch`)
@@ -20,12 +20,12 @@ Five small console programs written in 8086 assembly for the EMU8086 emulator, b
 - Conditional jumps, loops, the stack (`PUSH` / `POP`), `MUL` / `DIV`, `XOR`, shifts and masks
 - Input validation and error handling
 
-## Run
+## ▶️ Run
 
 1. Open a `.asm` file in EMU8086.
 2. Click `compile`, then `run`.
 
-## Screenshots
+## 📸 Screenshots
 
 The screenshots in `screenshots/` are runs of the original course versions of the programs in EMU8086. The versions in `src/` build on them with the extra features listed above.
 

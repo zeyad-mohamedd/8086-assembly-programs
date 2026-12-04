@@ -1,0 +1,76 @@
+.MODEL SMALL
+.STACK 100H
+.DATA
+    START_MSG DB 'Countdown from 255', 13, 10, '$'
+    DONE_MSG  DB 'Liftoff!', 13, 10, '$'
+    NEWLINE   DB 13, 10, '$'
+
+.CODE
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS, AX
+
+    LEA DX, START_MSG
+    MOV AH, 09H
+    INT 21H
+
+    MOV BX, 255
+
+COUNT_LOOP:
+    MOV AX, BX
+    MOV CL, 100
+    DIV CL
+    MOV CH, AH
+    ADD AL, '0'
+    MOV DL, AL
+    MOV AH, 02H
+    INT 21H
+
+    MOV AL, CH
+    XOR AH, AH
+    MOV CL, 10
+    DIV CL
+    MOV CH, AH
+    ADD AL, '0'
+    MOV DL, AL
+    MOV AH, 02H
+    INT 21H
+
+    MOV DL, CH
+    ADD DL, '0'
+    MOV AH, 02H
+    INT 21H
+
+    LEA DX, NEWLINE
+    MOV AH, 09H
+    INT 21H
+
+    CALL DELAY
+    CMP BX, 0
+    JE FINISH
+    DEC BX
+    JMP COUNT_LOOP
+
+FINISH:
+    LEA DX, DONE_MSG
+    MOV AH, 09H
+    INT 21H
+    MOV AH, 4CH
+    INT 21H
+MAIN ENDP
+
+DELAY PROC
+    PUSH CX
+    PUSH DX
+    MOV DX, 20
+DELAY_OUTER:
+    MOV CX, 0FFFFH
+DELAY_INNER:
+    LOOP DELAY_INNER
+    DEC DX
+    JNZ DELAY_OUTER
+    POP DX
+    POP CX
+    RET
+DELAY ENDP
+END MAIN

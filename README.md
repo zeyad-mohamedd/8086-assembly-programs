@@ -1,6 +1,6 @@
 # 🖥️ 8086 Assembly Programs
 
-Five small console programs written in 8086 assembly for the EMU8086 emulator, built for the Microprocessors and Applications course (4th year, Computer Engineering). Each program uses DOS interrupts (`INT 21h`) for input and output.
+Five small console programs written in 8086 assembly for the EMU8086 emulator, built for the Microprocessors and Applications course (4<sup>th</sup> year, Computer Engineering). Each program uses DOS interrupts (`INT 21h`) for input and output.
 
 ## 📦 Programs
 
